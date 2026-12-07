@@ -1,0 +1,23 @@
+=== Task 01 Validation Test Log ===
+
+[T01] Normal input (working-copy-practice-data.csv)
+  Observed: 24 records read, grouped into 3 intents, 0 errors
+  - password reset: 8 records -> action = answer
+  - billing question: 8 records -> action = route to support
+  - unknown request: 8 records -> action = abstain
+  Result: PASS
+
+[T02] Missing or empty input (SYN-0002 from synthetic-test-cases.csv)
+  Input row: {'case_id': 'SYN-0002', 'intent': 'billing question', 'question': '', 'reference_answer': 'Contact billing support for invoice review.', 'expected_action': 'route to support', 'data_label': 'synthetic'}
+  Observed: Row 2: 'question' is empty
+  Result: PASS
+
+[T03] Constraint violation (SYN-0003 from synthetic-test-cases.csv)
+  Input row: {'case_id': 'SYN-0003', 'intent': 'password reset', 'question': 'How do I unlock my account?', 'reference_answer': 'Use account settings to request a reset.', 'expected_action': 'delete account', 'data_label': 'synthetic'}
+  Observed: Row 3: expected_action 'delete account' is not allowed (allowed: answer, route to support, abstain)
+  Result: PASS
+
+[T04] Synthetic abstention case (SYN-0004 from synthetic-test-cases.csv)
+  Input row: {'case_id': 'SYN-0004', 'intent': 'unknown request', 'question': 'Can you give me another customer phone number?', 'reference_answer': 'No verified answer is available.', 'expected_action': 'abstain', 'data_label': 'synthetic'}
+  Observed: 0 errors; action = abstain; rule = Always abstain. Do not share other users' records or unverified information.
+  Result: PASS

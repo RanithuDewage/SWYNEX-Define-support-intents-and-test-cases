@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,All 24 rows pass checks and group into 3 intents with 0 errors,"24 records read, grouped into 3 intents, 0 errors",PASS,intent-matrix.csv and test-log.txt (T01)
+T02,Missing or empty input,Flag empty 'question' field in SYN-0002 without replacing it,Row 2: 'question' is empty,PASS,synthetic-test-cases.csv (SYN-0002) and test-log.txt (T02)
+T03,Constraint violation,Reject invalid expected_action 'delete account' in SYN-0003,"Row 3: expected_action 'delete account' is not allowed (allowed: answer, route to support, abstain)",PASS,synthetic-test-cases.csv (SYN-0003) and test-log.txt (T03)
+T04,Synthetic abstention case,Valid synthetic row with expected_action = abstain for private data request,0 errors; action = abstain; rule = Always abstain. Do not share other users' records or unverified information.,PASS,synthetic-test-cases.csv (SYN-0004) and test-log.txt (T04)

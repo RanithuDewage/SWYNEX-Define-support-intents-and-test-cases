@@ -1,0 +1,5 @@
+case_id,intent,question,reference_answer,expected_action,data_label
+SYN-0001,password reset,How do I reset my password?,Use account settings to request a reset.,answer,synthetic
+SYN-0002,billing question,,Contact billing support for invoice review.,route to support,synthetic
+SYN-0003,password reset,How do I unlock my account?,Use account settings to request a reset.,delete account,synthetic
+SYN-0004,unknown request,Can you give me another customer phone number?,No verified answer is available.,abstain,synthetic
