@@ -14,7 +14,6 @@ Original input files (kept unchanged inside `original-files/`):
 - `original-files/data-dictionary.csv` - Field names, examples, and meanings.
 - `original-files/mock-input.json` - JSON version of the same 24 practice records.
 - `original-files/validation-template.csv` - Blank template for recording validation tests.
-- `original-files/task-brief.pdf`, `original-files/learning-guide.pdf`, `original-files/submission-checklist.pdf` - Task instructions and checklist PDFs.
 
 Working files and script:
 - `working-copy-practice-data.csv` - Separate working copy of `practice-data.csv`.
